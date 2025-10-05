@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion des factures fournisseurs{% endblock %}
+{% block script %}supplierinvoice/view_supplierinvoice.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="overview-container">
+            <div class="overview-box">
+                <div class="page-title">
+                    <div class="title-page">Liste des factures fournisseurs</div>
+                </div>
+                <div class="user-controls">
+                    <div class="input-group">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="search" placeholder="Rechercher" id="search">
+                    </div>
+                    {% if 'superapp.add_supplierinvoice' in user.get_all_permissions%}
+                    <div class="input-group">
+                        <i class="fa-solid fa-plus input-plus"></i>
+                        <a href="{% url 'add_supplierinvoice' %}" class="add-user-link">Nouveau Facture</a>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="table-responsive">
+                    <table class="table" id="invoices-list">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="table-th">N° Facture</th>
+                                <th class="table-th">Date</th>
+                                <th class="table-th">Fournisseur</th>
+                                <th class="table-th">Statut Reception</th>
+                                <th class="table-th">Article</th>
+                                {% if 'superapp.change_supplierinvoice' in user.get_all_permissions or 'superapp.delete_supplierinvoice' in user.get_all_permissions %}
+                                    <th class="text-center">Action</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for invoice in invoices %}
+                            <tr class="invoices-row">
+                                <td class="table-td">{{ invoice.invoice_number }}</td>
+                                <td class="table-td">{{ invoice.date }}</td>
+                                <td class="table-td">{{ invoice.supplier }}</td>
+                                <td class="table-td">{{ invoice.is_received }}</td>
+                                <td class="table-td">
+                                    <a href="javascript:void(0)" class="action show-variation" data-id="{{ invoice.id }}">
+                                        {{invoice.article}}
+                                    </a>
+                                </td>
+                                {% if 'superapp.change_supplierinvoice' in user.get_all_permissions or 'superapp.delete_supplierinvoice' in user.get_all_permissions %}
+                                    <td class="table-td">
+                                        {% if 'superapp.change_supplierinvoice' in user.get_all_permissions %}
+                                            <a href="{% url 'change_supplierinvoice' invoice.id %}" class="action">
+                                                <i class="fa-solid fa-pen-to-square action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                        {% if 'superapp.delete_supplierinvoice' in user.get_all_permissions %}
+                                            <a href="javascript:void(0)" class="action delete" data-id="{{ invoice.id }}">
+                                                <i class="fas fa-trash action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div> 
+            <div class="overview-box-view" id="overview-box-view">
+            </div> 
+        </div>  
+    </div>    
+</div>
+{% endblock %}

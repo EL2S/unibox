@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Nouveau produit{% endblock %}
+{% block script %}product/add_product.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Nouveau produit</div>
+        </div>
+        <form class="add-form" method="POST" enctype="multipart/form-data">
+            {% if error_message %}
+                <div class="alert alert-danger alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ error_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% if success_message %}
+                <div class="alert alert-success alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ success_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% csrf_token %}
+            <div class="form-container">
+                <div class="form-fields">
+                    <div class="form-container">
+                        <div class="form-fields">
+                            <div class="form-group">
+                                <label for="name">Désignation</label>
+                                <input type="text" name="name" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reference">Reference interne /UGS</label>
+                                <input type="text" name="reference" id="reference" class="form-control" required>
+                            </div>
+                            <div class="form-reference">
+                                <div class="form-group">
+                                    <label for="stock_alert">Alerte Stock</label>
+                                    <input type="text" name="stock_alert" id="stock_alert" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="unit">Prix par</label>
+                                    <select name="unit" id="unit" class="form-select">
+                                        <option value="Unité">Unité</option>
+                                        <option value="Mètre">Mètre</option>
+                                        <option value="Centimètre">Centimètre</option>
+                                        <option value="Lot">Lot</option>
+                                        <option value="Durée">Durée</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Catégorie</label>
+                                <select name="category" id="category" class="form-select">
+                                    {% for category in categories%}
+                                        <option value="{{category.id}}">{{category.name}}</option>
+                                    {% endfor%}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="subcategory">Sous-catégorie</label>
+                                <select name="subcategory" id="subcategory" class="form-select">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-fields">
+                            <div class="form-supplier">
+                                <div class="title-extra">Image</div>
+                                <label class="photo" id="photo-frame">
+                                    <img id="selected-image" src="" alt="Image de l'entreprise" style="display: none;" />
+                                    <input type="file" id="file-input" style="display: none;" accept="image/*" name="image">
+                                </label>
+                            </div> 
+                            <div class="form-group">
+                                <label for="supplier">Fournisseurs Associés</label>
+                                <input type="text" id="supplier-search" class="form-control mb-2" placeholder="Rechercher un fournisseur...">
+                                <select name="supplier" id="supplier" class="form-select">
+                                    {% for supplier in suppliers%}
+                                        <option value="{{supplier.id}}">{{supplier.name}}</option>
+                                    {% endfor%}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <fieldset class="variation-details">
+                        <div class="form-group">
+                            <label for="variation">Nom Variation</label>
+                            <select id="variation" class="form-select">
+                                {% for variation in variations%}
+                                    <option value="{{variation.id}}">{{variation.name}}</option>
+                                {% endfor%}
+                            </select>
+                        </div>
+                        <div class="attribute-details">
+                            <div class="attribute-container" id="attribute-container">
+                                
+                            </div>
+                            <p class="add-attribute" id="add-attribute">+ Ajouter un attribut</p>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label for="description">Déscription produit</label>
+                        <textarea id="description" name="description" class="form-control pdescription"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <a href="{% url 'view_product' %}" class="btn-reset">Annuler</a> 
+                        <button type="submit" class="btn-add" id="add">Enregistrer</button> 
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>  
+</div>
+{% endblock %}

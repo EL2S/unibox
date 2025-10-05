@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SuperApp</title>
+        <link rel="icon" href="{% static 'img/logo/Favicon.png' %}">
+        <link rel="stylesheet" href="{% static 'css/inter.css' %}">
+        <link href="{% static 'css/login.css' %}" rel="stylesheet">
+        <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+        <meta name="description" content="SuperApp - Application moderne et performante.">
+        <meta name="author" content="Hafez Elassad Alhadhur">
+        <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    </head>
+
+    <body>
+        <main class="page-main">
+            <div class="layout-container">
+                <div class="content-left">
+                    <div class="title-container">
+                        <span class="title-white">Connexion à Super</span>
+                        <span class="title-orange">App</span>
+                    </div>
+                    <form class="login-form" method="POST">
+                        {% if error_message %}
+                            <div class="alert alert-danger w-100" role="alert">
+                                {{ error_message }}
+                            </div>
+                            <script>
+                                setTimeout(function () {
+                                    window.location.href = "{% url 'login' %}";
+                                }, 2000);
+                            </script>
+                        {% endif %}
+                        {% csrf_token %}
+                        <div class="input-group">
+                            <i class="fa-solid fa-right-to-bracket input-icon"></i>
+                            <input type="text" placeholder="Nom d'utilisateur" required name="username">
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" placeholder="Mot de passe" required name="password">
+                        </div>
+                        <button type="submit" class="login-button">Connexion</button>
+                        <a href="#" class="forgot-password">Avez-vous oublié votre mot de passe ?</a>
+                    </form>
+                </div>                
+                <div class="content-right">
+                    <div class="text-container">
+                        <span class="headline-black">Votre entreprise unifiée.</span>
+                        <span class="subheadline-orange">Gérez facilement, développez sereinement.</span>
+                    </div>
+                    <div class="image-container">
+                        <img src="{% static 'img/base/login.png' %}" alt="Illustration" />
+                    </div>
+                </div>                
+            </div>
+        </main>               
+    </body>
+</html>

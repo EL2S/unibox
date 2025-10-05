@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}paramettre Entreprise{% endblock %}
+{% block script %}company/view_company.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Paramettre Entreprise</div>
+        </div>
+        <form class="add-form" method="POST" enctype="multipart/form-data">
+            {% if error_message %}
+                <div class="alert alert-danger alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ error_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% if success_message %}
+                <div class="alert alert-success alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ success_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% csrf_token %}
+            <div class="form-container">
+                <div class="form-fields">
+                    <fieldset >
+                        <legend class="form-fields">Identité de l’entreprise</legend>
+                        <div class="form-supplier">
+                            <div class="title-extra">Logo</div>
+                            <label class="photo" id="photo-frame">
+                                {% if company and company.image %}
+                                    <img id="selected-image" src="/media/{{ company.image }}" alt="Image de l'entreprise" />
+                                {% else %}
+                                    <img id="selected-image" src="" alt="Image de l'entreprise" style="display: none;" />
+                                {% endif %}
+                                <input type="file" id="file-input" style="display: none;" accept="image/*" name="image">
+                            </label>
+                        </div> 
+                        <div class="form-group">
+                            <label for="name">Nom / Raison sociale</label>
+                            <input type="text" name="name" id="name" class="form-control" value="{{company.name}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="rcs_siret">RCS / SIRET</label>
+                            <input type="text" name="rcs_siret" id="rcs_siret" class="form-control" value="{{company.rcs_siret}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="vat_number">N° TVA Intercommunautaire</label>
+                            <input type="text" name="vat_number" id="vat_number" class="form-control" value="{{company.vat_number}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Télephone</label>
+                            <input type="text" name="phone" id="phone" class="form-control" value="{{company.phone}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" name="email" id="email" class="form-control" value="{{company.email}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Site web</label>
+                            <input type="text" name="website" id="website" class="form-control" value="{{company.website}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="website2">website 2</label>
+                            <input type="text" name="website2" id="website2" class="form-control" value="{{company.website2}}">
+                        </div>
+                    </fieldset>
+                    
+                </div>
+                <div class="form-fields">
+                    <fieldset >
+                        <legend>Adresse</legend>
+                        <div class="form-group">
+                            <label for="address">Adresse</label>
+                            <input type="text" name="address" id="address" class="form-control" value="{{company.address}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="address_complement">Complément d’adresse</label>
+                            <input type="text" name="address_complement" id="address_complement" class="form-control" value="{{company.address_complement}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="postal_code">Code postal</label>
+                            <input type="text" name="postal_code" id="postal_code" class="form-control" value="{{company.postal_code}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">Ville</label>
+                            <input type="text" name="city" id="city" class="form-control" value="{{company.city}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Pays</label>
+                            <input type="text" name="country" id="country" class="form-control" value="{{company.country}}">
+                        </div>
+                    </fieldset>
+                    <fieldset class="bank-details">
+                        <legend>Coordonnées bancaires</legend>
+                        <div class="form-group">
+                            <label for="iban">IBAN</label>
+                            <input type="text" name="iban" id="iban" class="form-control" value="{{company.iban}}">
+                        </div>
+                        <div class="form-group">
+                            <label for="bic">BIC</label>
+                            <input type="text" name="bic" id="bic" class="form-control" value="{{company.bic}}">
+                        </div>
+                    </fieldset>
+                    <div class="form-actions">
+                <a href="{% url 'view_company' %}" class="btn-reset">Annuler</a> 
+                <button type="submit" class="btn-add" id="add">Enregistrer</button> 
+            </div>
+                </div>
+            </div>
+        </form>
+    </div>  
+</div>
+{% endblock %}

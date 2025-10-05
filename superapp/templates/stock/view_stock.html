@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion de stock{% endblock %}
+{% block script %}stock/view_stock.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Liste de stock</div>
+        </div>
+        <div class="user-controls">
+            <div class="input-group">
+                <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                <input type="search" placeholder="Rechercher" id="search">
+            </div>
+        </div>
+        <div class="user-controls">
+            <div class="form-group">
+                <label class="square-radio">
+                    <input type="radio" name="filter_stock" value="all-products" checked>
+                    <span>Tous les produits</span>
+                </label>
+
+                <label class="square-radio">
+                    <input type="radio" name="filter_stock" value="available">
+                    <span>Disponibles</span>
+                </label>
+
+                <label class="square-radio">
+                    <input type="radio" name="filter_stock" value="low-stock">
+                    <span>Alerte stock</span>
+                </label>
+
+                <label class="square-radio">
+                    <input type="radio" name="filter_stock" value="out-of-stock">
+                    <span>Rupture de stock</span>
+                </label>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table" id="stocks-list">
+                <thead class="thead-light">
+                    <tr>
+                        <th class="table-th">Date</th>
+                        <th class="table-th">Designations</th>
+                        <th class="table-th">Réf. interne</th>
+                        <th class="table-th">Sous-Cat.</th>
+                        <th class="table-th">Fournisseur</th>
+                        <th class="table-th">Stock Gle</th>
+                        <th class="table-th">Alerte</th>
+                        <th class="table-th">Type</th>
+                        <th class="table-th"></th>
+                    </tr>
+                </thead>
+                <tbody id="stocks-row">
+                </tbody>
+            </table>
+        </div> 
+    </div>    
+</div>
+{% endblock %}

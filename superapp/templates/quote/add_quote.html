@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Nouveau Devis{% endblock %}
+{% block script %}quote/add_quote.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Nouveau Devis</div>
+        </div>
+        <form class="add-form" method="POST" enctype="multipart/form-data">
+            {% if error_message %}
+                <div class="alert alert-danger alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ error_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% if success_message %}
+                <div class="alert alert-success alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ success_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% csrf_token %}
+            <div class="form-container">
+                <div class="form-fields">
+                    <div class="form-container">
+                        <div class="form-fields">
+                            <div class="form-group">
+                                <label for="date">Date</label>
+                                <input type="date" name="date" id="date" class="form-control" value="{{date|date:"Y-m-d" }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="payment_type">Type de paiement</label>
+                                <select name="payment_type" id="payment_type" class="form-select">
+                                    <option value="Paiement comptant">Paiement comptant</option>
+                                    <option value="Abonnement">Abonnement</option>
+                                    <option value="Échéance">Échéance</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-fields">
+                            <div class="form-group">
+                                <label for="client">Client</label>
+                                <input type="text" id="client-search" class="form-control mb-2" placeholder="Rechercher un client...">
+                                <select name="client" id="client" class="form-select">
+                                </select>
+                                <p class="add-attribute" id="add-client">+ Ajouter un nouveau client</p>
+                            </div>
+                        </div>
+                        <div class="form-fields">
+                            <div class="form-group">
+                                <label for="amount">Montant</label>
+                                <input type="number" name="amount" id="amount" class="form-control" step="0.01" min="0" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    <fieldset class="variation-details">
+                        <div class="form-group">
+                            <label for="quote_number">Numéro</label>
+                            <input type="text" name="quote_number" id="quote_number" class="form-control" value="{{new_quote_number}}" readonly>
+                        </div>
+                        <div class="attribute-details">
+                            <div class="attribute-container" id="attribute-container">
+                                
+                            </div>
+                            <p class="add-attribute" id="supplier-invoice-item">+ Ajouter un article</p>
+                        </div>
+                    </fieldset>
+                    <div class="form-actions">
+                        <a href="{% url 'view_quote' %}" class="btn-reset">Annuler</a> 
+                        <button type="submit" class="btn-add">Enregistrer</button> 
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>  
+</div>
+{% endblock %}

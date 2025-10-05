@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion des fournisseurs{% endblock %}
+{% block script %}supplier/view_supplier.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="overview-container">
+            <div class="overview-box">
+                <div class="page-title">
+                    <div class="title-page">Liste des fournisseurs</div>
+                </div>
+                <div class="user-controls">
+                    <div class="input-group">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="search" placeholder="Rechercher" id="search">
+                    </div>
+                    {% if 'superapp.add_supplier' in user.get_all_permissions%}
+                    <div class="input-group">
+                        <i class="fa-solid fa-plus input-plus"></i>
+                        <a href="{% url 'add_supplier' %}" class="add-user-link">Nouveau Fournisseur</a>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="table-responsive">
+                    <table class="table" id="suppliers-list">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="table-th">N°</th>
+                                <th class="table-th">Raison social</th>
+                                <th class="table-th">Personne à contacter</th>
+                                <th class="table-th">Téléphone</th>
+                                <th class="table-th">Email</th>
+                                {% if 'superapp.change_supplier' in user.get_all_permissions or 'superapp.delete_supplier' in user.get_all_permissions %}
+                                    <th class="text-center">Action</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for supplier in suppliers %}
+                            <tr class="suppliers-row">
+                                <td class="table-td">{{ supplier.supplier_number }}</td>
+                                <td class="table-td">{{ supplier.name }}</td>
+                                <td class="table-td">{{ supplier.contact_person }}</td>
+                                <td class="table-td">{{ supplier.email }}</td>
+                                <td class="table-td">{{ supplier.phone }}</td>
+                                {% if 'superapp.change_supplier' in user.get_all_permissions or 'superapp.delete_supplier' in user.get_all_permissions %}
+                                    <td class="table-td">
+                                        {% if 'superapp.change_supplier' in user.get_all_permissions %}
+                                            <a href="{% url 'change_supplier' supplier.id %}" class="action">
+                                                <i class="fa-solid fa-pen-to-square action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                        {% if 'superapp.delete_supplier' in user.get_all_permissions %}
+                                            <a href="javascript:void(0)" class="action delete" data-id="{{ supplier.id }}">
+                                                <i class="fas fa-trash action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div> 
+            <div class="overview-box-view" id="overview-box-view">
+            </div> 
+        </div>  
+    </div>    
+</div>
+{% endblock %}

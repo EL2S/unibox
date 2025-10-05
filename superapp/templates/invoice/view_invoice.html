@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion des factures{% endblock %}
+{% block script %}invoice/view_invoice.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="overview-container">
+            <div class="overview-box">
+                <div class="page-title">
+                    <div class="title-page">Liste des factures</div>
+                </div>
+                <div class="user-controls">
+                    <div class="input-group">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="search" placeholder="Rechercher" id="search">
+                    </div>
+                    {% if 'superapp.add_invoice' in user.get_all_permissions%}
+                    <div class="input-group">
+                        <i class="fa-solid fa-plus input-plus"></i>
+                        <a href="{% url 'add_invoice' %}" class="add-user-link">Nouvelle Facture</a>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="table-responsive">
+                    <table class="table" id="invoices-list">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="table-th">Numéro</th>
+                                <th class="table-th">Date</th>
+                                <th class="table-th">Client</th>
+                                <th class="table-th">Montant</th>
+                                <th class="table-th">Type de paiement</th>
+                                {% if 'superapp.change_invoice' in user.get_all_permissions or 'superapp.delete_invoice' in user.get_all_permissions %}
+                                    <th class="text-center">Action</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for invoice in invoices %}
+                            <tr class="invoices-row">
+                                <td class="table-td">{{invoice.invoice_number}}</td>
+                                <td class="table-td">{{invoice.date|date:"d/m/Y"}}</td>
+                                <td class="table-td">{{invoice.client.contact_first_name}} {{invoice.client.contact_last_name}}</td>
+                                <td class="table-td">{{invoice.amount}}</td>
+                                <td class="table-td">{{invoice.payment_type}}</td>
+                                {% if 'superapp.change_invoice' in user.get_all_permissions or 'superapp.delete_invoice' in user.get_all_permissions %}
+                                    <td class="table-td">
+                                        {% if 'superapp.change_invoice' in user.get_all_permissions %}
+                                            <a href="{% url 'change_invoice' invoice.id %}" class="action">
+                                                <i class="fa-solid fa-pen-to-square action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                        {% if 'superapp.delete_invoice' in user.get_all_permissions %}
+                                            <a href="javascript:void(0)" class="action delete" data-id="{{ invoice.id }}">
+                                                <i class="fas fa-trash action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div> 
+            <div class="overview-box-view" id="overview-box-view">
+            </div> 
+        </div>  
+    </div>    
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion des clients{% endblock %}
+{% block script %}client/view_client.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="overview-container">
+            <div class="overview-box">
+                <div class="page-title">
+                    <div class="title-page">Liste des clients</div>
+                </div>
+                <div class="user-controls">
+                    <div class="input-group">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="search" placeholder="Rechercher" id="search">
+                    </div>
+                    {% if 'superapp.add_client' in user.get_all_permissions%}
+                    <div class="input-group">
+                        <i class="fa-solid fa-plus input-plus"></i>
+                        <a href="{% url 'add_client' %}" class="add-user-link">Nouveau Client</a>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="table-responsive">
+                    <table class="table" id="clients-list">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="table-th">Nom de contact</th>
+                                <th class="table-th">Prénom</th>
+                                <th class="table-th">Téléphone</th>
+                                <th class="table-th">Type Client</th>
+                                <th class="table-th">Entreprise</th>
+                                {% if 'superapp.change_client' in user.get_all_permissions or 'superapp.delete_client' in user.get_all_permissions %}
+                                    <th class="text-center">Action</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for client in clients %}
+                            <tr class="clients-row">
+                                <td class="table-td">{{client.contact_last_name}}</td>
+                                <td class="table-td">{{client.contact_first_name}}</td>
+                                <td class="table-td">{{client.phone_number}}</td>
+                                <td class="table-td">{{client.client_type}}</td>
+                                <td class="table-td">{{client.company}}</td>
+                                {% if 'superapp.change_client' in user.get_all_permissions or 'superapp.delete_client' in user.get_all_permissions %}
+                                    <td class="table-td">
+                                        {% if 'superapp.change_client' in user.get_all_permissions %}
+                                            <a href="{% url 'change_client' client.id %}" class="action">
+                                                <i class="fa-solid fa-pen-to-square action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                        {% if 'superapp.delete_client' in user.get_all_permissions %}
+                                            <a href="javascript:void(0)" class="action delete" data-id="{{ client.id }}">
+                                                <i class="fas fa-trash action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div> 
+            <div class="overview-box-view" id="overview-box-view">
+            </div> 
+        </div>  
+    </div>    
+</div>
+{% endblock %}

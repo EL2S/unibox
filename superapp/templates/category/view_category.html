@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}gestion des catégories et sous-catégories{% endblock %}
+{% block script %}category/view_category.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-menu">
+            <a href="{% url 'view_category' %}" class="menu-item">Les catégories et sous-catégories</a>
+            <a href="{% url 'view_variation' %}" class="menu-item">Les variation et attributs</a>
+        </div>
+        <div class="catalog">
+            <div class="category">
+                <div class="user-controls">
+                    <div class="input-group">
+                        <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                        <input type="search" placeholder="Rechercher" id="search">
+                    </div>
+                    {% if 'superapp.add_category' in user.get_all_permissions%}
+                    <div class="input-group">
+                        <i class="fa-solid fa-plus input-plus"></i>
+                        <a href="javascript:void(0)" class="add-user-link" id="add-category">Nouveau catégorie</a>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="table-responsive">
+                    <table class="table" id="categories-list">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="table-th">Icone</th>
+                                <th class="table-th">Nom catégorie</th>
+                                <th class="table-th">Description</th>
+                                <th class="table-th">Classe</th>
+                                {% if 'superapp.change_category' in user.get_all_permissions or 'superapp.delete_category' in user.get_all_permissions %}
+                                    <th class="text-center">Action</th>
+                                {% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for category in categories %}
+                            <tr class="categories-row">
+                                <td class="table-td">
+                                    <i class="{{ category.icon }}"></i>
+                                </td>
+                                <td class="table-td">{{ category.name }}</td>
+                                <td class="table-td">{{ category.description }}</td>
+                                <td class="table-td">{{ category.type }}</td>
+                                {% if 'superapp.change_category' in user.get_all_permissions or 'superapp.delete_category' in user.get_all_permissions %}
+                                    <td class="table-td">
+                                        {% if 'superapp.change_category' in user.get_all_permissions %}
+                                            <a class="action change" data-id="{{ category.id }}">
+                                                <i class="fa-solid fa-pen-to-square action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                        {% if 'superapp.delete_category' in user.get_all_permissions %}
+                                            <a href="javascript:void(0)" class="action delete" data-id="{{ category.id }}">
+                                                <i class="fas fa-trash action-icon"></i>
+                                            </a>
+                                        {% endif %}
+                                    </td>
+                                {% endif %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div> 
+            </div>
+            <div class="subcategory">
+                {% if 'superapp.add_category' in user.get_all_permissions%}
+                    <div class="input-group">
+                        <i class="fa-solid fa-plus input-plus"></i>
+                        <a href="javascript:void(0)" class="add-user-link" id='add-subcategory'>Nouveau sous-catégorie</a>
+                    </div>
+                {% endif %}
+                <div class="subcategory-title">
+                    <div class="subcategory-name">Sous-Catégories de  :</div>
+                    <div id='subcategory-name'></div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table" id="subcategories-list">
+                        <thead class="thead-light">
+                            <tr>
+                                <th class="table-th">Nom sous-catégorie</th>
+                                <th class="table-th">Description</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subcategories-tbody">
+                        </tbody>
+                    </table>
+                </div> 
+            </div>
+        </div>
+    </div>    
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const navItems = document.querySelectorAll('.page-menu .menu-item'); 
+        const currentUrl = window.location.pathname;
+
+        navItems.forEach(function (link) {
+            const linkHref = link.getAttribute('href');
+            if (linkHref && currentUrl.startsWith(linkHref)) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    });
+
+</script> 
+{% endblock %}

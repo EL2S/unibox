@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Détail Client{% endblock %}
+{% block script %}client/change_client.js{% endblock %}
+{% block content %}
+<div class="main-content">
+    <div class="user-overview-container">
+        <div class="page-title">
+            <div class="title-page">Détail Client</div>
+        </div>
+        <form class="add-form" method="POST" enctype="multipart/form-data">
+            {% if error_message %}
+                <div class="alert alert-danger alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ error_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% if success_message %}
+                <div class="alert alert-success alert-dismissible fade show w-100 my-2" role="alert">
+                    {{ success_message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% csrf_token %}
+            <input type="hidden" value="{{clientData}}" id="clientData">
+            <div class="form-container">
+                <div class="form-fields">
+                    <fieldset >
+                        <div class="form-group">
+                            <label class="square-radio">
+                                <input type="radio" name="client_type" value="Particulier" {% if client.client_type == "Particulier" %} checked {% endif %}>
+                                <span>Particulier</span>
+                            </label>
+
+                            <label class="square-radio">
+                                <input type="radio" name="client_type" value="Professionnel" {% if client.client_type == "Professionnel" %} checked {% endif %}>
+                                <span>Professionnel</span>
+                            </label>
+                        </div>
+                        <div id="form-client">
+                        </div>
+                    </fieldset>
+                    
+                </div>
+                <div class="form-fields">
+                    <div id="fields-client">
+                    
+                    </div>
+                    <div class="form-actions">
+                        <a href="{% url 'view_client' %}" class="btn-reset">Annuler</a> 
+                        <button type="submit" class="btn-add" id="add">Enregistrer</button> 
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>  
+</div>
+{% endblock %}

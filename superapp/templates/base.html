@@ -1,0 +1,218 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>SuperApp - {% block title %}{% endblock %}</title>
+        <link rel="icon" href="{% static 'img/logo/Favicon.png' %}">
+        <link rel="stylesheet" href="{% static 'css/inter.css' %}">
+        <link href="{% static 'css/style.css' %}" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/spectrum.min.css' %}">
+        <link href="{% static 'css/jquery.dataTables.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/sweetalert2.min.css' %}" rel="stylesheet">
+        <link href="{% static 'css/intlTelInput.min.css' %}" rel="stylesheet">
+        <meta name="description" content="SuperApp - Application moderne et performante.">
+        <meta name="author" content="Hafez Elassad Alhadhur">
+        <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+        
+    </head>
+
+    <body>
+        <aside >
+            <div class="aside-left">
+                <div class="title-aside">
+                    <span class="title-white">Super</span>
+                    <span class="title-orange">App</span>
+                </div>
+                <div class="sidenav-responsive">
+                    <div class="sidenav">
+                        {% if 'superapp.view_salespos' in user.get_all_permissions %}
+                        <a href="{% url 'search_modules' 'salespos'%}" class="sidenav-item"  data-id="salespos">
+                            <i class="fa-solid fa-cart-shopping sidenav-icon"></i>
+                            <div class="sidenav-text">Ventes - Caisse</div>
+                        </a>
+                        {% endif %}
+                        {% if 'superapp.view_category' in user.get_all_permissions or 'superapp.view_client' in user.get_all_permissions or 'superapp.view_supplier' in user.get_all_permissions or 'superapp.view_product' in user.get_all_permissions%}
+                        <a href="{% url 'search_modules' 'business'%}" class="sidenav-item"  data-id="business">
+                            <i class="fa-solid fa-toolbox sidenav-icon"></i>
+                            <div class="sidenav-text">Gestion commerciale</div>
+                        </a>
+                        {% endif %}
+                        {% if 'superapp.view_companysettings' in user.get_all_permissions %}
+                        <a href="{% url 'search_modules' 'settings'%}" class="sidenav-item"  data-id="settings">
+                            <i class="fa-solid fa-gear sidenav-icon"></i>
+                            <div class="sidenav-text">Paramètres</div>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <li class="aside-right">
+                <a href="javascript:void(0)" id="user-button">
+                    <span class="user-aside user-full-name">{{ first_name }} {{ last_name }}</span>
+                    <i class="fa-solid fa-circle-user sidenav-icon"></i>
+
+                </a>
+                <div class="logout-nav" id="logout-nav">
+                    <ul class="nav-ul">
+                        <li class="nav-li">
+                            <a class="nav-a" href="{% url 'logout' %}">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span class="user-aside">Se Déconnecter</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </aside>
+        
+        <main class="page-main">
+            <div class="navbar">
+                <ul class="navbar-nav">
+                    {% if 'auth.view_user' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_user' %}" class="nav-link">
+                            <i class="fa-solid fa-user nav-icon"></i>
+                            <span class="nav-link-text">Utilisateurs</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_company' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_company' %}" class="nav-link">
+                            <i class="fa-solid fa-toolbox nav-icon"></i>
+                            <span class="nav-link-text">Entreprise</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_category' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'category_variation'%}" class="nav-link">
+                            <i class="fa-solid fa-bars nav-icon"></i>
+                            <span class="nav-link-text">Catégories et Variations</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_stock' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_stock' %}" class="nav-link">
+                            <i class="fa-solid fa-database nav-icon"></i>
+                            <span class="nav-link-text">Stock</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_client' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_client' %}" class="nav-link">
+                            <i class="fa-solid fa-users nav-icon"></i>
+                            <span class="nav-link-text">Client</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_supplier' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_supplier' %}" class="nav-link">
+                            <i class="fa-solid fa-handshake nav-icon"></i>
+                            <span class="nav-link-text">Fournisseurs</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_customerservice' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_customerservice' %}" class="nav-link">
+                            <i class="fa-solid fa-sliders nav-icon"></i>
+                            <span class="nav-link-text">Services</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_product' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_product' %}" class="nav-link">
+                            <i class="fa-solid fa-list nav-icon"></i>
+                            <span class="nav-link-text">Produits</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_supplierinvoice' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_supplierinvoice' %}" class="nav-link">
+                            <i class="fa-solid fa-layer-group nav-icon"></i>
+                            <span class="nav-link-text">Factures fournisseur</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_quote' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_quote' %}" class="nav-link">
+                            <i class="fa-solid fa-clipboard nav-icon"></i>
+                            <span class="nav-link-text">Devis</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if 'superapp.view_invoice' in user.get_all_permissions %}
+                    <li class="nav-item">
+                        <a href="{% url 'view_invoice' %}" class="nav-link">
+                            <i class="fa-solid fa-file-lines nav-icon"></i>
+                            <span class="nav-link-text">Factures</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+            {% block content %}{% endblock %}
+        </main>               
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const path = window.location.pathname;
+                const modules = ["salespos", "business", "settings"];
+                
+                // Trouve le module principal dans le path, en tenant compte des sous-dossiers
+                const activeModule = modules.find(module => path.includes(`/${module}`));
+            
+                if (!activeModule) return;
+            
+                // Parcourt tous les liens de navigation
+                document.querySelectorAll("li.nav-item").forEach(navItem => {
+                    const link = navItem.querySelector("a.nav-link");
+                    if (link) {
+                        const href = link.getAttribute("href") || "";
+                        // Affiche tous les éléments dont le href commence par le module
+                        if (href.includes(`/${activeModule}`)) {
+                            navItem.style.display = "";
+                        } else {
+                            navItem.style.display = "none";
+                        }
+                    }
+                });
+            });         
+            document.addEventListener('DOMContentLoaded', function () {
+                const userButton = document.getElementById('user-button');
+                const logoutNav = document.getElementById('logout-nav');
+            
+                userButton.addEventListener('click', function () {
+                    logoutNav.style.display = logoutNav.style.display === 'block' ? 'none' : 'block';
+                });
+            
+                // Optionnel : refermer le menu si on clique ailleurs
+                document.addEventListener('click', function (e) {
+                    if (!userButton.contains(e.target) && !logoutNav.contains(e.target)) {
+                        logoutNav.style.display = 'none';
+                    }
+                });
+            });
+        </script>            
+        <script src="{% static 'js/base/jquery-3.6.0.min.js' %}"></script>
+        <script src="{% static 'js/base/jquery.dataTables.min.js' %}"></script>
+        <script src="{% static 'js/base/bootstrap.bundle.min.js' %}"></script>
+        <script src="{% static 'js/base/sidenav.js' %}"></script>
+        <script src="{% static 'js/base/navbar.js' %}"></script>
+        <script src="{% static 'js/base/sweetalert2.min.js' %}"></script>
+        <script src="{% static 'js/base/intlTelInput.min.js' %}"></script>
+        <script src="{% static 'js/base/utils.js' %}"></script>
+        <script src="{% static 'js/base/spectrum.min.js' %}"></script>
+        <script src="{% static 'js/superapp/' %}{% block script %}{% endblock %}"></script>
+    </body>
+</html>
